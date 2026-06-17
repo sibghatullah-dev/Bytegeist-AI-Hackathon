@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-on-surface min-h-screen;
+    background-image:
+      radial-gradient(at 20% 20%, rgba(180, 197, 255, 0.55) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(210, 187, 255, 0.45) 0px, transparent 50%),
+      radial-gradient(at 90% 80%, rgba(255, 182, 144, 0.35) 0px, transparent 50%),
+      radial-gradient(at 10% 90%, rgba(180, 197, 255, 0.4) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  html.dark body {
+    @apply bg-inverse-surface text-inverse-on-surface;
+    background-image:
+      radial-gradient(at 20% 20%, rgba(37, 99, 235, 0.35) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(113, 42, 226, 0.4) 0px, transparent 50%),
+      radial-gradient(at 90% 80%, rgba(142, 60, 0, 0.25) 0px, transparent 50%),
+      radial-gradient(at 10% 90%, rgba(37, 99, 235, 0.25) 0px, transparent 50%);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+  }
+  *:focus-visible {
+    outline: 2px solid theme('colors.primary');
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+  .dark .liquid-glass {
+    background: rgba(25, 28, 30, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  }
+  .glass-stroke {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  .dark .glass-stroke {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .vibrant-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #712ae2 100%);
+    transition: all 0.3s ease;
+    color: white;
+  }
+  .vibrant-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -5px rgba(113, 42, 226, 0.4);
+  }
+  .vibrant-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .active-gradient {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.15) 0%, rgba(138, 76, 252, 0.1) 100%);
+  }
+  .dark .active-gradient {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.35) 0%, rgba(138, 76, 252, 0.25) 100%);
+  }
+}
